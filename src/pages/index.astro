@@ -7,11 +7,6 @@ const articles = getAllArticles();
 const videos = getAllVideos().filter((v: any) => !v.comingSoon);
 const featured = articles.find(a => a.featured) ?? articles[0];
 
-// The pulse: oldest → newest, bar height = read time
-const chrono = [...articles].reverse();
-const mins = chrono.map(a => parseInt(a.readTime) || 5);
-const maxMin = Math.max(...mins);
-const monthYear = (d: Date) => d.toLocaleDateString('en-CA', { month: 'long', year: 'numeric' });
 ---
 <BaseLayout title="Calgary CX" description="Independent insights on CX, CCaaS, AI Agents, and Customer Service Operations from Calgary.">
 
@@ -19,7 +14,7 @@ const monthYear = (d: Date) => d.toLocaleDateString('en-CA', { month: 'long', ye
     <div class="hero-inner">
       <div>
         <p class="hero-by">By JP Sivasubramaniam</p>
-        <h1>The real CX conversation, unfiltered.</h1>
+        <h1>The real CX conversation, <em>unfiltered</em>.</h1>
         <p class="lead">Practitioner-level insights on CCaaS, AI Agents, WFO, and contact center strategy from someone who's led the migrations, deployed the AI, and run the operations.</p>
         <div class="hero-actions">
           <a href="/articles" class="btn btn-primary">Read Articles</a>
@@ -35,25 +30,6 @@ const monthYear = (d: Date) => d.toLocaleDateString('en-CA', { month: 'long', ye
         </a>
       )}
     </div>
-
-    <nav class="pulse" aria-label="Every article, oldest to newest">
-      <div class="pulse-bars">
-        {chrono.map((a, i) => (
-          <a
-            href={`/articles/${a.slug}`}
-            class:list={['pulse-bar', { 'is-latest': i === chrono.length - 1 }]}
-            style={`--h:${Math.round(22 + (mins[i] / maxMin) * 78)}%;--i:${i}`}
-            aria-label={`${a.title}, ${a.readTime}`}
-          >
-            <span class="pulse-tip" aria-hidden="true">{a.title}<small>{formatDate(a.pubDate)}, {a.readTime}</small></span>
-          </a>
-        ))}
-      </div>
-      <div class="pulse-legend">
-        <span>{articles.length} articles since {monthYear(chrono[0].pubDate)}. Each bar is one article; taller bars are longer reads.</span>
-        <span>Newest in yellow</span>
-      </div>
-    </nav>
   </section>
 
   <nav class="topics" aria-label="Topics">
