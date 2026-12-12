@@ -4,7 +4,7 @@ description: "Human-in-the-Loop describes what happens once AI is already runnin
 pubDate: 2026-12-12
 category: "cx-strategy-ops"
 categoryLabel: "CX Strategy & Operations"
-readTime: "6 min read"
+readTime: "8 min read"
 author: "JP Sivasubramaniam"
 featured: true
 heroImage: "/images/human-in-the-lead-hero.png"
@@ -120,6 +120,43 @@ As CX leaders evaluate agentic AI, I think we should stop asking only, "Where do
 Those questions lead to a very different operating model: human-led, AI-executed.
 
 The future contact center may contain significantly more AI than humans. AI may answer, understand, search, reason, execute transactions, update enterprise systems, and even coordinate other AI agents. None of that requires us to insert a human into every workflow just so we can say there is a human in the loop.
+
+## When the Customer Sends an AI Too
+
+Everything I have described so far assumes one organization designs the system. That assumption is already starting to break.
+
+Customers are beginning to send their own AI agents to call us. Personal assistants can already wait in an IVR queue, place an order, or dispute a bill on someone's behalf. It is not hard to imagine a point where a meaningful share of inbound calls has no human on the other end.
+
+Take a simple example. A customer tells their personal AI, "Get my internet bill down, and cancel if they won't move." That AI calls the provider. The provider's agentic AI answers. Two machines now negotiate a retention offer, a plan change, maybe a cancellation. No human from either side hears the conversation.
+
+So who is in the lead? Both sides. The customer leads their AI. The enterprise leads its AI. Nobody leads the conversation itself. Human-in-the-Lead still holds, but now it exists on both sides of the call.
+
+That changes a few things.
+
+**Guard changes the most.** Verifying identity is no longer enough. We have to verify authority. Who sent this AI, and what is it allowed to agree to? Authentication built around what people remember does not hold up against a caller with perfect recall.
+
+**Designing for empathy stops mattering on that call.** Tone, reassurance and carefully designed journeys are wasted on a machine. An AI caller wants speed, accuracy and structured data.
+
+**Policies get stress tested.** A customer's AI will probe retention offers, refund thresholds and escalation rules far more patiently than any person would. Loosely worded guardrails will be found and used.
+
+**Observe needs new measures.** Containment, handle time and CSAT lose meaning when both ends are machines. The first question becomes a simple one: is this caller human?
+
+**Accountability is shared.** If two AIs agree on the wrong outcome, the business and the customer each own part of it. That line is harder to draw than the one I described earlier.
+
+Now flip the example. The customer's AI calls and reaches a human agent instead. This is where the model really gets tested. Our agent becomes the human in the loop for someone else's AI, an approval step inside a workflow the customer's AI designed and is running.
+
+Agents will need clear rules here. Do we serve a bot at all? What disclosure do we ask for? When do we insist on speaking with the actual customer? They will also need their own copilot. Otherwise they will be outlasted by a caller that never gets tired and can quote every policy clause from memory.
+
+![Human-in-the-Lead on both sides of the call: the customer leads their AI, the enterprise leads its AI or human agent, and the terms of engagement sit between them](/images/human-in-the-lead-two-rings.png)
+
+So the leadership job moves again. We stop designing only the conversation and start designing the terms of engagement:
+
+- What a delegated AI is allowed to do with a customer's account
+- How it proves who sent it and what it is authorized to do
+- When a machine-to-machine exchange should leave voice and move to a structured connection between systems
+- When a human from either side needs to step in
+
+The human is still in the lead. There are just two of them now, and the rules between them become part of the design.
 
 ## The Shift That Matters
 
