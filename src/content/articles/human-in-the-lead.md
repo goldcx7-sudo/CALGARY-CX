@@ -27,9 +27,9 @@ Human-in-the-Loop describes what happens once an AI system is already operating.
 
 That is valuable, and there are situations where an AI agent should stop and ask a human. But look at what happened before the interaction ever started.
 
-Who decided how the AI greets the customer? A human. Who designed the journey? A human. Who decided what knowledge the AI can access, and which APIs and systems it can touch? Humans. Who defined authentication, transaction limits, escalation rules, and compliance boundaries? Humans. Who tested it and decided it was ready for production? Humans.
+Who decided how the AI greets the customer? Us. Who designed the journey? Us. Who decided what knowledge the AI can access, and which APIs and systems it can touch? Us. Who defined authentication, transaction limits, escalation rules, and compliance boundaries? Us. Who tested it and decided it was ready for production? Us.
 
-And when something goes wrong, who owns the customer experience? The organization and the people running it.
+And when something goes wrong, who owns the customer experience? Still us.
 
 So why do we describe the human as simply being "in the loop"? The human was leading the experience before the loop even existed.
 
@@ -59,13 +59,13 @@ But humans should still decide why the AI exists, what outcome it pursues, what 
 
 The human role should surround the entire AI lifecycle.
 
-- **Design:** Humans define the experience, journeys, tone, business outcomes, and success criteria.
-- **Build:** Humans decide knowledge sources, integrations, tools, workflows, and the actions available to AI.
-- **Guard:** Humans set authentication, authorization, compliance requirements, transaction boundaries, and escalation policies.
-- **Deploy:** Humans test, validate, and decide when an experience is ready for customers.
+- **Design:** We define the experience, journeys, tone, business outcomes, and success criteria.
+- **Build:** We decide knowledge sources, integrations, tools, workflows, and the actions available to AI.
+- **Guard:** We set authentication, authorization, compliance requirements, transaction boundaries, and escalation policies.
+- **Deploy:** We test, validate, and decide when an experience is ready for customers.
 - **Operate:** AI handles interactions and increasingly executes business processes on its own.
-- **Observe:** Humans monitor outcomes, containment, resolution, hallucinations, compliance, and failures.
-- **Improve:** Humans use those insights to redesign and optimize. Then the cycle starts again.
+- **Observe:** We monitor outcomes, containment, resolution, hallucinations, compliance, and failures.
+- **Improve:** We use those insights to redesign and optimize. Then the cycle starts again.
 
 The human is not inserted somewhere in the middle. The human leads the system around the entire lifecycle.
 
@@ -116,6 +116,8 @@ As CX leaders evaluate agentic AI, I think we should stop asking only, "Where do
 - Who checks that customers are actually getting better outcomes?
 - Who changes the system when it is not working?
 - Who stays accountable for the experience?
+
+The answer to every one of them should be the same. It's us.
 
 Those questions lead to a very different operating model: human-led, AI-executed.
 
