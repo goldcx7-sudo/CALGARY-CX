@@ -1,0 +1,19 @@
+---
+export interface Props { page?: boolean; }
+const { page = false } = Astro.props;
+const Heading = page ? 'h1' : 'h2';
+---
+<section class:list={['newsletter-band', { 'newsletter-page': page }]}>
+  <div class="newsletter-inner">
+    <div>
+      <Heading>CX Intelligence, Straight to Your Inbox</Heading>
+      <p>A periodic newsletter covering CX AI, AI Agents, CCaaS, WFO, and contact center strategy and operations. Written for practitioners, not vendor ecosystems.</p>
+    </div>
+    <div>
+      <div class="newsletter-form-wrap" id="kit-form-wrap">
+        <script async data-uid="cb9d93fe44" src="https://jayaprakash-sivasubramaniam.kit.com/cb9d93fe44/index.js"></script>
+      </div>
+      <p class="newsletter-note">No spam. Unsubscribe anytime. <a href="/disclaimer">Disclaimer</a>.</p>
+    </div>
+  </div>
+</section>

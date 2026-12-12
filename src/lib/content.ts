@@ -57,6 +57,7 @@ export interface Video {
   category: string;
   categoryLabel: string;
   featured: boolean;
+  comingSoon: boolean;
 }
 
 export function getAllVideos(): Video[] {
@@ -76,6 +77,7 @@ export function getAllVideos(): Video[] {
           category: data.category,
           categoryLabel: data.categoryLabel,
           featured: data.featured ?? false,
+          comingSoon: data.comingSoon ?? false,
         } as Video;
       })
       .sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());

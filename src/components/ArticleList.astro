@@ -1,0 +1,20 @@
+---
+import { formatDate, type Article } from '../lib/content';
+export interface Props { articles: Article[]; showTopic?: boolean; }
+const { articles, showTopic = true } = Astro.props;
+---
+<ul class="index">
+  {articles.map(a => (
+    <li class="index-row">
+      <time class="index-date" datetime={a.pubDate.toISOString().slice(0, 10)}>{formatDate(a.pubDate)}</time>
+      <div>
+        <h3 class="index-title"><a href={`/articles/${a.slug}`}>{a.title}</a></h3>
+        <p class="index-excerpt">{a.description}</p>
+      </div>
+      <div class="index-meta">
+        {showTopic && <a href={`/categories/${a.category}`} class="topic-link">{a.categoryLabel}</a>}
+        <span>{a.readTime}</span>
+      </div>
+    </li>
+  ))}
+</ul>

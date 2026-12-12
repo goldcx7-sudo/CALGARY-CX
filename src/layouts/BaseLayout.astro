@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
 import '../styles/global.css';
 export interface Props {
   title: string;
@@ -32,7 +35,7 @@ const navLinks = [
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0d0f14" />
+  <meta name="theme-color" content="#102A43" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
@@ -56,10 +59,9 @@ const navLinks = [
     gtag('js', new Date());
     gtag('config', 'G-BN52BYYTX9');
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="site-logo">
@@ -69,7 +71,7 @@ const navLinks = [
           </svg>
         </div>
         <div class="logo-text-wrap">
-          <span class="logo-text">Calgary <span>CX</span></span>
+          <span class="logo-text">Calgary CX</span>
           <span class="logo-byline">by JP Sivasubramaniam</span>
         </div>
       </a>
@@ -82,7 +84,7 @@ const navLinks = [
       </button>
       <nav class="site-nav" id="siteNav" role="navigation" aria-label="Main navigation">
         {navLinks.map(link => (
-          <a href={link.href} class={currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'active' : ''}>
+          <a href={link.href} class={currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'active' : ''} aria-current={currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'page' : undefined}>
             {link.label}
           </a>
         ))}
@@ -90,7 +92,7 @@ const navLinks = [
       </nav>
     </div>
   </header>
-  <main><slot /></main>
+  <main id="main"><slot /></main>
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-top">
@@ -102,7 +104,7 @@ const navLinks = [
               </svg>
             </div>
             <div class="logo-text-wrap">
-              <span class="logo-text">Calgary <span>CX</span></span>
+              <span class="logo-text">Calgary CX</span>
               <span class="logo-byline">by JP Sivasubramaniam</span>
             </div>
           </a>

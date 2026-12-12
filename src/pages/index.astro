@@ -1,97 +1,101 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleList from '../components/ArticleList.astro';
+import Newsletter from '../components/Newsletter.astro';
 import { getAllArticles, getAllVideos, CATEGORIES, formatDate, youtubeThumbnail } from '../lib/content';
 const articles = getAllArticles();
-const allVideos = getAllVideos();
-  const videos = allVideos.filter((v: any) => !v.comingSoon);
+const videos = getAllVideos().filter((v: any) => !v.comingSoon);
 const featured = articles.find(a => a.featured) ?? articles[0];
+
+// The pulse: oldest → newest, bar height = read time
+const chrono = [...articles].reverse();
+const mins = chrono.map(a => parseInt(a.readTime) || 5);
+const maxMin = Math.max(...mins);
+const monthYear = (d: Date) => d.toLocaleDateString('en-CA', { month: 'long', year: 'numeric' });
 ---
 <BaseLayout title="Calgary CX" description="Independent insights on CX, CCaaS, AI Agents, and Customer Service Operations from Calgary.">
 
   <section class="hero">
     <div class="hero-inner">
       <div>
-        <div class="hero-eyebrow animate-up">By JP Sivasubramaniam</div>
-        <h1 class="animate-up delay-1">The real CX conversation, <em>unfiltered</em>.</h1>
-        <p class="lead animate-up delay-2">Practitioner-level insights on CCaaS, AI Agents, WFO, and contact center strategy from someone who's led the migrations, deployed the AI, and run the operations.</p>
-        <div class="hero-actions animate-up delay-3">
-          <a href="/articles" class="btn btn-primary">Read Articles <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l8 8-8 8-1.4-1.4L12.2 9H0V7h12.2L6.6 1.4z"/></svg></a>
+        <p class="hero-by">By JP Sivasubramaniam</p>
+        <h1>The real CX conversation, unfiltered.</h1>
+        <p class="lead">Practitioner-level insights on CCaaS, AI Agents, WFO, and contact center strategy from someone who's led the migrations, deployed the AI, and run the operations.</p>
+        <div class="hero-actions">
+          <a href="/articles" class="btn btn-primary">Read Articles</a>
           <a href="/videos" class="btn btn-ghost">Watch Videos</a>
         </div>
       </div>
       {featured && (
-        <a href={`/articles/${featured.slug}`} class="hero-featured animate-up delay-2">
+        <a href={`/articles/${featured.slug}`} class="hero-featured">
           <div class="hero-featured-label">Featured Article</div>
           <div class="hero-featured-title">{featured.title}</div>
           <div class="hero-featured-meta"><span>{formatDate(featured.pubDate)}</span><span>{featured.readTime}</span></div>
-          <div class="hero-featured-link">Read article <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l8 8-8 8-1.4-1.4L12.2 9H0V7h12.2L6.6 1.4z"/></svg></div>
+          <span class="hero-featured-link">Read article</span>
         </a>
       )}
     </div>
+
+    <nav class="pulse" aria-label="Every article, oldest to newest">
+      <div class="pulse-bars">
+        {chrono.map((a, i) => (
+          <a
+            href={`/articles/${a.slug}`}
+            class:list={['pulse-bar', { 'is-latest': i === chrono.length - 1 }]}
+            style={`--h:${Math.round(22 + (mins[i] / maxMin) * 78)}%;--i:${i}`}
+            aria-label={`${a.title}, ${a.readTime}`}
+          >
+            <span class="pulse-tip" aria-hidden="true">{a.title}<small>{formatDate(a.pubDate)}, {a.readTime}</small></span>
+          </a>
+        ))}
+      </div>
+      <div class="pulse-legend">
+        <span>{articles.length} articles since {monthYear(chrono[0].pubDate)}. Each bar is one article; taller bars are longer reads.</span>
+        <span>Newest in yellow</span>
+      </div>
+    </nav>
   </section>
 
-  <div class="category-strip">
-    <div class="category-strip-inner">
+  <nav class="topics" aria-label="Topics">
+    <div class="topics-inner">
       {CATEGORIES.map(cat => {
         const count = articles.filter(a => a.category === cat.slug).length;
         return (
-          <a href={`/categories/${cat.slug}`} class="category-strip-item">
-            <span class="label">{cat.label}</span>
-            <span class="count">{count} article{count !== 1 ? 's' : ''}</span>
+          <a href={`/categories/${cat.slug}`} class="topic-cell">
+            <span class="topic-name">{cat.label}</span>
+            <span class="topic-count">{count} article{count !== 1 ? 's' : ''}</span>
           </a>
         );
       })}
     </div>
-  </div>
+  </nav>
 
-  <section>
+  <section class="section">
     <div class="container">
       <div class="section-header">
-        <div><div class="section-eyebrow">Latest</div><h2>Recent Articles</h2></div>
-        <a href="/articles" class="btn btn-outline">View All</a>
+        <h2>Recent Articles</h2>
+        <a href="/articles" class="text-link">View All</a>
       </div>
-      <div class="article-grid">
-        {articles.slice(0, 6).map(article => (
-          <article class="article-card">
-            <div class="card-body">
-              <div class="card-meta">
-                <a href={`/categories/${article.category}`} class={`category-pill cat-${article.category}`}>{article.categoryLabel}</a>
-                <span class="card-date">{formatDate(article.pubDate)}</span>
-              </div>
-              <h3 class="card-title">{article.title}</h3>
-              <p class="card-excerpt">{article.description}</p>
-            </div>
-            <div class="card-footer">
-              <a href={`/articles/${article.slug}`} class="read-link">Read article <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l8 8-8 8-1.4-1.4L12.2 9H0V7h12.2L6.6 1.4z"/></svg></a>
-              <span class="read-time">{article.readTime}</span>
-            </div>
-          </article>
-        ))}
-      </div>
+      <ArticleList articles={articles.slice(0, 6)} />
     </div>
   </section>
 
   {videos.length > 0 && (
-    <section style="background:var(--mist);padding:5rem 0;">
+    <section class="section section--paper">
       <div class="container">
         <div class="section-header">
-          <div><div class="section-eyebrow">Watch</div><h2>Latest Videos</h2></div>
-          <a href="/videos" class="btn btn-outline">All Videos</a>
+          <h2>Latest Videos</h2>
+          <a href="/videos" class="text-link">All Videos</a>
         </div>
         <div class="video-grid">
           {videos.slice(0, 3).map(video => (
             <a href={`/videos/${video.slug}`} class="video-card">
               <div class="video-thumb">
                 <img src={youtubeThumbnail(video.youtubeId)} alt={video.title} loading="lazy" />
-                <div class="video-play-btn">
-                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </div>
+                <div class="video-play-btn"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
               </div>
               <div class="video-body">
-                <div class="video-meta">
-                  <span class={`category-pill cat-${video.category}`}>{video.categoryLabel}</span>
-                  {video.duration && <span class="video-duration">{video.duration}</span>}
-                </div>
+                <div class="video-meta"><span>{video.categoryLabel}</span>{video.duration && <span>{video.duration}</span>}</div>
                 <div class="video-title">{video.title}</div>
                 <p class="video-desc">{video.description}</p>
               </div>
@@ -102,15 +106,6 @@ const featured = articles.find(a => a.featured) ?? articles[0];
     </section>
   )}
 
-  <div class="newsletter-band">
-    <div class="newsletter-inner">
-      <h2>CX Intelligence, Straight to Your Inbox</h2>
-      <p>A periodic newsletter covering CX AI, AI Agents, CCaaS, WFO, and contact center strategy and operations. Written for practitioners, not vendor ecosystems.</p>
-      <div style="max-width:480px;margin:0 auto 1rem;">
-        <script async data-uid="cb9d93fe44" src="https://jayaprakash-sivasubramaniam.kit.com/cb9d93fe44/index.js"></script>
-      </div>
-      <p class="newsletter-note">No spam. Unsubscribe anytime. <a href="/disclaimer" style="color:rgba(255,255,255,0.5);text-decoration:underline;">Disclaimer</a>.</p>
-    </div>
-  </div>
+  <Newsletter />
 
 </BaseLayout>

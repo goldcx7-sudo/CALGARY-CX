@@ -1,22 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Newsletter from '../components/Newsletter.astro';
 ---
 <BaseLayout title="Newsletter — Calgary CX" description="Subscribe to the Calgary CX newsletter for independent analysis on CCaaS, CX AI, and contact center operations.">
-
-  <div class="newsletter-band" style="min-height:60vh;display:flex;align-items:center;">
-    <div class="newsletter-inner" style="width:100%;">
-      <h1 style="color:white;font-size:clamp(1.75rem,4vw,2.75rem);margin-bottom:1rem;">CX Intelligence, Straight to Your Inbox</h1>
-      <p style="font-size:1.05rem;margin-bottom:2.5rem;">A periodic newsletter covering CX AI, AI Agents, CCaaS, WFO, and contact center strategy and operations. Written for practitioners, not vendor ecosystems.</p>
-
-
-
-      <!-- Kit embed form -->
-      <div style="max-width:480px;margin:0 auto;" id="kit-form-wrap">
-        <script async data-uid="cb9d93fe44" src="https://jayaprakash-sivasubramaniam.kit.com/cb9d93fe44/index.js"></script>
-      </div>
-
-      <p style="margin-top:1.25rem;font-size:0.75rem;color:rgba(255,255,255,0.3);">No spam. Unsubscribe anytime. <a href="/disclaimer" style="color:rgba(255,255,255,0.4);text-decoration:underline;">Disclaimer</a>.</p>
-    </div>
-  </div>
-
+  <Newsletter page />
 </BaseLayout>
