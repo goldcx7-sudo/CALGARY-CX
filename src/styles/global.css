@@ -302,3 +302,27 @@ p { text-wrap: pretty; }
 
 .empty { text-align: center; padding: 3rem 0; }
 .empty p { font-family: var(--ff-serif); color: var(--slate); font-size: 1.1rem; margin-bottom: 1.5rem; }
+
+/* ── Community page ────────────────────────────────────── */
+.community-hero { background: var(--night); color: var(--white); padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.community-hero-inner { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.community-hero h1 { color: var(--white); font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -0.035em; font-weight: 850; margin-bottom: 1.25rem; }
+.community-hero h1 em { font-family: var(--ff-serif); font-style: italic; font-weight: 600; color: var(--canola); }
+.community-hero .lead { color: rgba(255,255,255,.78); margin-bottom: 2rem; }
+.community-hero .hero-by { margin-bottom: 1rem; }
+.join-card { background: var(--night-2); border-top: 4px solid var(--canola); padding: 1.75rem; border-radius: 4px; }
+.join-card h2 { color: var(--white); font-size: 1.35rem; margin-bottom: .5rem; }
+.join-card p { color: rgba(255,255,255,.72); font-size: var(--t-sm); line-height: 1.55; margin-bottom: 1.25rem; }
+.join-card .btn { width: 100%; justify-content: center; }
+.join-note { margin-top: 1rem !important; margin-bottom: 0 !important; font-size: var(--t-xs) !important; color: rgba(255,255,255,.55) !important; }
+.btn-whatsapp svg { width: 20px; height: 20px; fill: currentColor; }
+@media (max-width: 860px) { .community-hero-inner { grid-template-columns: 1fr; } }
+.community-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem); }
+.community-grid h2 { font-size: var(--t-xl); margin-bottom: 1rem; padding-bottom: .75rem; border-bottom: 3px solid var(--night); }
+.community-grid ul { display: flex; flex-direction: column; gap: .8rem; }
+.community-grid li { font-family: var(--ff-serif); font-size: 1.05rem; line-height: 1.5; color: #1F3448; padding-left: 1.1rem; position: relative; }
+.community-grid li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; background: var(--canola); border-radius: 1px; }
+@media (max-width: 860px) { .community-grid { grid-template-columns: 1fr; } }
+.community-join { text-align: center; }
+.community-join h2 { margin-bottom: .75rem; }
+.community-join p { font-family: var(--ff-serif); color: var(--slate); font-size: 1.08rem; margin: 0 auto 1.75rem; max-width: 40em; }
