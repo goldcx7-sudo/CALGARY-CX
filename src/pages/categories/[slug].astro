@@ -24,7 +24,7 @@ if (!category) return Astro.redirect('/categories');
     <div class="container">
       <nav class="filter-row" aria-label="Filter by topic">
         <a href="/articles" class="chip">All</a>
-        {CATEGORIES.map(cat => <a href={`/categories/${cat.slug}`} class:list={['chip', { 'is-current': cat.slug === slug }]} aria-current={cat.slug === slug ? 'page' : undefined}>{cat.label}</a>)}
+        {CATEGORIES.map(cat => <a href={`/categories/${cat.slug}`} class="chip" aria-current={cat.slug === slug ? 'page' : undefined}>{cat.label}</a>)}
       </nav>
       {articles.length === 0 ? (
         <div class="empty">

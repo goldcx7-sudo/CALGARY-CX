@@ -7,6 +7,7 @@ const articles = getAllArticles();
 <BaseLayout title="Articles" description="All articles from Calgary CX — covering CCaaS, CX AI, AI Agents, WFO, and Customer Service Operations.">
   <div class="page-hero">
     <div class="container">
+      <span class="eyebrow">The Archive</span>
       <h1>All Articles</h1>
       <p class="lead">Independent analysis on enterprise customer experience. {articles.length} articles and counting.</p>
     </div>
@@ -14,7 +15,7 @@ const articles = getAllArticles();
   <section class="section">
     <div class="container">
       <nav class="filter-row" aria-label="Filter by topic">
-        <a href="/articles" class="chip is-current" aria-current="page">All</a>
+        <a href="/articles" class="chip" aria-current="page">All</a>
         {CATEGORIES.map(cat => <a href={`/categories/${cat.slug}`} class="chip">{cat.label}</a>)}
       </nav>
       <ArticleList articles={articles} />

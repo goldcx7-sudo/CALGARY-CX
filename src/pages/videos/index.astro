@@ -8,6 +8,7 @@ const liveVideos = videos.filter((v: any) => !v.comingSoon);
 
   <div class="page-hero">
     <div class="container">
+      <span class="eyebrow">Watch</span>
       <h1>Videos</h1>
       <p class="lead">Video commentary and analysis on enterprise CX topics from JP Sivasubramaniam.</p>
     </div>
@@ -16,35 +17,35 @@ const liveVideos = videos.filter((v: any) => !v.comingSoon);
   <section class="section">
     <div class="container">
       {liveVideos.length === 0 ? (
-        <div style="max-width:720px;">
+        <>
           <div class="soon">
             <div class="soon-screen">
-              <div class="video-play-btn"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+              <div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
               <p class="soon-title">Video Content Coming Soon</p>
               <p class="soon-sub">Practitioner perspectives on CCaaS, Voice AI, and CX strategy</p>
             </div>
             <div class="soon-body">
               <a href="/categories/ccaas" class="topic-link">CCaaS</a>
-              <h3>JP Sivasubramaniam brings Calgary CX to video</h3>
+              <h2>JP Sivasubramaniam brings Calgary CX to video</h2>
               <p>CCaaS migrations, Voice AI deployments, WFO strategy, and contact center operations. Subscribe to get notified when the first video drops.</p>
               <a href="/newsletter" class="btn btn-primary">Get Notified</a>
             </div>
           </div>
-          <div style="padding:2.5rem 0 0;">
-            <p style="font-family:var(--ff-serif);color:var(--slate);font-size:1.08rem;margin-bottom:1.25rem;">In the meantime, explore the latest articles.</p>
+          <div class="soon-more">
+            <p>In the meantime, explore the latest articles.</p>
             <a href="/articles" class="btn btn-outline">Browse Articles</a>
           </div>
-        </div>
+        </>
       ) : (
         <div class="video-grid">
           {liveVideos.map((video: any) => (
             <a href={`/videos/${video.slug}`} class="video-card">
               <div class="video-thumb">
                 <img src={youtubeThumbnail(video.youtubeId)} alt={video.title} loading="lazy" />
-                <div class="video-play-btn"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+                <div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
               </div>
               <div class="video-body">
-                <div class="video-meta"><span>{video.categoryLabel}</span>{video.duration && <span>{video.duration}</span>}</div>
+                <span class="meta-row"><span>{video.categoryLabel}</span>{video.duration && <span>{video.duration}</span>}</span>
                 <div class="video-title">{video.title}</div>
                 <p class="video-desc">{video.description}</p>
               </div>

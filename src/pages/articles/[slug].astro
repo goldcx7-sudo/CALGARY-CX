@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleList from '../../components/ArticleList.astro';
-import { getAllArticles, getArticleBySlug, formatDate } from '../../lib/content';
+import Tone from '../../components/Tone.astro';
+import { getAllArticles, getArticleBySlug, getRelated, getSeriesNeighbours, formatDate } from '../../lib/content';
 import { marked } from 'marked';
 
 export async function getStaticPaths() {
@@ -13,7 +14,9 @@ const article = getArticleBySlug(slug!);
 if (!article) return Astro.redirect('/articles');
 
 const htmlContent = marked.parse(article.content);
-const related = getAllArticles().filter(a => a.slug !== slug && a.category === article.category).slice(0, 3);
+const related = getRelated(slug!);
+const series = getSeriesNeighbours(slug!);
+const relatedSameTopic = related.every(a => a.category === article.category);
 
 const heroImage = article.heroImage ?? null;
 const heroImageAlt = article.heroImageAlt ?? article.title;
@@ -29,17 +32,14 @@ const xShare = `https://twitter.com/intent/tweet?url=${encodeURIComponent(articl
 
   <header class="article-head">
     <div class="article-head-inner">
-      <div class="article-kicker">
-        <a href={`/categories/${article.category}`} class="topic-link">{article.categoryLabel}</a>
-        <span>{article.readTime}</span>
-      </div>
+      <span class="eyebrow"><a href={`/categories/${article.category}`}>{article.categoryLabel}</a></span>
       <h1>{article.title}</h1>
       <p class="lead">{article.description}</p>
-      <div class="article-byline">
+      <div class="byline">
         <div class="byline-avatar" aria-hidden="true">JP</div>
-        <div class="byline-info">
+        <div>
           <span class="byline-name">{article.author}</span>
-          <time class="byline-meta" datetime={article.pubDate.toISOString().slice(0, 10)}>{formatDate(article.pubDate)}</time>
+          <span class="meta-row"><time datetime={article.pubDate.toISOString().slice(0, 10)}>{formatDate(article.pubDate)}</time><span>{article.readTime}</span></span>
         </div>
       </div>
     </div>
@@ -47,12 +47,29 @@ const xShare = `https://twitter.com/intent/tweet?url=${encodeURIComponent(articl
 
   {heroImage && (
     <figure class="article-figure">
-      <img src={heroImage} alt={heroImageAlt} loading="eager" />
+      <Tone src={heroImage} alt={heroImageAlt} eager />
     </figure>
   )}
 
-  <article class="container--narrow" id="articleBody">
+  <article class="measure" id="articleBody">
     <div class="prose" set:html={htmlContent} />
+
+    {series && (series.prev || series.next) && (
+      <nav class="series-nav" aria-label="Series">
+        {series.prev && (
+          <a href={`/articles/${series.prev.slug}`} class="series-link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            <span>{series.prev.title}</span>
+          </a>
+        )}
+        {series.next && (
+          <a href={`/articles/${series.next.slug}`} class="series-link series-link--next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span>{series.next.title}</span>
+          </a>
+        )}
+      </nav>
+    )}
 
     <div class="article-end">
       <div class="share">
@@ -69,7 +86,7 @@ const xShare = `https://twitter.com/intent/tweet?url=${encodeURIComponent(articl
       </div>
 
       <div class="subscribe-box">
-        <p class="subscribe-kicker">Stay in the loop</p>
+        <span class="eyebrow">Stay in the loop</span>
         <h3>Enjoyed this? Get more like it.</h3>
         <p>A periodic newsletter covering CX AI, AI Agents, CCaaS, WFO, and contact center strategy. Written for practitioners, not vendor ecosystems.</p>
         <script async data-uid="cb9d93fe44" src="https://jayaprakash-sivasubramaniam.kit.com/cb9d93fe44/index.js"></script>
@@ -77,20 +94,19 @@ const xShare = `https://twitter.com/intent/tweet?url=${encodeURIComponent(articl
 
       <div class="article-nav">
         <a href="/articles" class="btn btn-outline">All Articles</a>
-        <a href={`/categories/${article.category}`} class="text-link">{article.categoryLabel}</a>
+        <a href={`/categories/${article.category}`} class="link-draw">{article.categoryLabel}</a>
       </div>
     </div>
   </article>
 
   {related.length > 0 && (
-    <section class="section section--paper" style="margin-top:clamp(3rem,7vw,5rem);">
+    <section class="section section--surface" style="margin-top:var(--section);">
       <div class="container">
-        <div class="section-header"><h2>More in {article.categoryLabel}</h2></div>
-        <ArticleList articles={related} showTopic={false} />
+        <div class="section-head"><div><span class="eyebrow">Keep Reading</span><h2>{relatedSameTopic ? `More in ${article.categoryLabel}` : 'Recent Articles'}</h2></div></div>
+        <ArticleList articles={related} />
       </div>
     </section>
   )}
-  {related.length === 0 && <div style="height:clamp(3rem,7vw,5rem)"></div>}
 
 </BaseLayout>
 

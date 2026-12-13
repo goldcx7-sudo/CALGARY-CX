@@ -1,39 +1,47 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ArticleList from '../components/ArticleList.astro';
 import Newsletter from '../components/Newsletter.astro';
+import Tone from '../components/Tone.astro';
 import { getAllArticles, getAllVideos, CATEGORIES, formatDate, youtubeThumbnail } from '../lib/content';
 const articles = getAllArticles();
 const videos = getAllVideos().filter((v: any) => !v.comingSoon);
 const featured = articles.find(a => a.featured) ?? articles[0];
-
+const rest = articles.filter(a => a.slug !== featured?.slug);
+const leadStory = rest[0];
+const sideStories = rest.slice(1, 6);
+const WHATSAPP_INVITE = 'https://chat.whatsapp.com/J9KAFfyhSQGArt1hvng5gi';
 ---
 <BaseLayout title="Calgary CX" description="Independent insights on CX, CCaaS, AI Agents, and Customer Service Operations from Calgary.">
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div>
-        <p class="hero-by">By JP Sivasubramaniam</p>
-        <h1>The real CX conversation, <em>unfiltered</em>.</h1>
+  <section class="band">
+    <div class="container grid-12 hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">By JP Sivasubramaniam</span>
+        <h1>The real CX conversation, <em class="accent-italic">unfiltered</em>.</h1>
         <p class="lead">Practitioner-level insights on CCaaS, AI Agents, WFO, and contact center strategy from someone who's led the migrations, deployed the AI, and run the operations.</p>
         <div class="hero-actions">
-          <a href="/articles" class="btn btn-primary">Read Articles</a>
+          <a href="/articles" class="btn btn-light">Read Articles</a>
           <a href="/videos" class="btn btn-ghost">Watch Videos</a>
         </div>
       </div>
       {featured && (
-        <a href={`/articles/${featured.slug}`} class="hero-featured">
-          <div class="hero-featured-label">Featured Article</div>
-          <div class="hero-featured-title">{featured.title}</div>
-          <div class="hero-featured-meta"><span>{formatDate(featured.pubDate)}</span><span>{featured.readTime}</span></div>
-          <span class="hero-featured-link">Read article</span>
+        <a href={`/articles/${featured.slug}`} class="feature-card">
+          <Tone src={featured.heroImage} alt="" eager />
+          <div class="feature-body">
+            <span class="eyebrow">Featured Article</span>
+            <span class="feature-title">{featured.title}</span>
+            <span class="feature-desc">{featured.description}</span>
+            <span class="meta-row"><span>{formatDate(featured.pubDate)}</span><span>{featured.readTime}</span><span class="push link-draw">Read article</span></span>
+          </div>
         </a>
       )}
     </div>
   </section>
 
-  <nav class="topics" aria-label="Topics">
-    <div class="topics-inner">
+  <Newsletter />
+
+  <div class="container">
+    <nav class="topic-index" aria-label="Topics">
       {CATEGORIES.map(cat => {
         const count = articles.filter(a => a.category === cat.slug).length;
         return (
@@ -43,35 +51,54 @@ const featured = articles.find(a => a.featured) ?? articles[0];
           </a>
         );
       })}
-    </div>
-  </nav>
+    </nav>
+  </div>
 
   <section class="section">
     <div class="container">
-      <div class="section-header">
-        <h2>Recent Articles</h2>
-        <a href="/articles" class="text-link">View All</a>
+      <div class="section-head">
+        <div><span class="eyebrow">Latest</span><h2>Recent Articles</h2></div>
+        <a href="/articles" class="link-draw">View All</a>
       </div>
-      <ArticleList articles={articles.slice(0, 6)} />
+      <div class="grid-12 latest-grid">
+        {leadStory && (
+          <article class="lead-story">
+            <a href={`/articles/${leadStory.slug}`} tabindex="-1" aria-hidden="true"><Tone src={leadStory.heroImage} alt="" /></a>
+            <span class="meta-row"><a href={`/categories/${leadStory.category}`} class="topic-link">{leadStory.categoryLabel}</a><span>{formatDate(leadStory.pubDate)}</span><span>{leadStory.readTime}</span></span>
+            <h3><a href={`/articles/${leadStory.slug}`}>{leadStory.title}</a></h3>
+            <p>{leadStory.description}</p>
+          </article>
+        )}
+        <ul class="side-list">
+          {sideStories.map(a => (
+            <li class="side-item">
+              <span class="meta-row"><a href={`/categories/${a.category}`} class="topic-link">{a.categoryLabel}</a><span>{a.readTime}</span></span>
+              <h3><a href={`/articles/${a.slug}`}>{a.title}</a></h3>
+              <p class="side-excerpt">{a.description}</p>
+              <span class="meta-row"><span>{formatDate(a.pubDate)}</span></span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
   {videos.length > 0 && (
-    <section class="section section--paper">
+    <section class="section section--surface">
       <div class="container">
-        <div class="section-header">
-          <h2>Latest Videos</h2>
-          <a href="/videos" class="text-link">All Videos</a>
+        <div class="section-head">
+          <div><span class="eyebrow">Watch</span><h2>Latest Videos</h2></div>
+          <a href="/videos" class="link-draw">All Videos</a>
         </div>
         <div class="video-grid">
-          {videos.slice(0, 3).map(video => (
+          {videos.slice(0, 3).map((video: any) => (
             <a href={`/videos/${video.slug}`} class="video-card">
               <div class="video-thumb">
                 <img src={youtubeThumbnail(video.youtubeId)} alt={video.title} loading="lazy" />
-                <div class="video-play-btn"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+                <div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
               </div>
               <div class="video-body">
-                <div class="video-meta"><span>{video.categoryLabel}</span>{video.duration && <span>{video.duration}</span>}</div>
+                <span class="meta-row"><span>{video.categoryLabel}</span>{video.duration && <span>{video.duration}</span>}</span>
                 <div class="video-title">{video.title}</div>
                 <p class="video-desc">{video.description}</p>
               </div>
@@ -82,6 +109,20 @@ const featured = articles.find(a => a.featured) ?? articles[0];
     </section>
   )}
 
-  <Newsletter />
+  <section class="band community-band" aria-labelledby="community-title">
+    <div class="container grid-12">
+      <div class="cb-head">
+        <span class="eyebrow">A Calgary CX community on WhatsApp</span>
+        <h2 id="community-title">CX &amp; AI Exchange, North America</h2>
+        <p>A WhatsApp group for people who lead, run and build customer experience across North America. Practical conversations about CX, AI agents, CCaaS and contact center operations, from people doing the work.</p>
+      </div>
+      <div class="cb-action">
+        <a href={WHATSAPP_INVITE} class="btn btn-light" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5a9.43 9.43 0 0 1-4.8-1.31l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.45-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.2-4.24 9.43-9.43 9.43zm8.03-17.47A11.3 11.3 0 0 0 12.04.7C5.77.7.67 5.8.67 12.06c0 2 .52 3.96 1.52 5.68L.57 23.6l6.02-1.58a11.33 11.33 0 0 0 5.44 1.39c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg>
+          Join on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
 
 </BaseLayout>

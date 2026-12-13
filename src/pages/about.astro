@@ -1,23 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Newsletter from '../components/Newsletter.astro';
 ---
 <BaseLayout title="About Calgary CX" description="Calgary CX is an independent CX insights platform by JP Sivasubramaniam — covering CCaaS, CX AI, AI Agents, Workforce Optimization, and Customer Service Operations.">
 
-  <div class="page-hero">
-    <div class="container about-hero">
-      <div>
+  <section class="band about-hero">
+    <div class="container grid-12">
+      <div class="ah-copy">
         <h1>Calgary CX</h1>
         <p class="lead">Independent insights on CX, CCaaS, AI Agents, and Customer Service Operations, written by a practitioner, for practitioners.</p>
       </div>
-      <div class="about-photo">
+      <div class="ah-photo">
         <img src="/jp-photo.jpg" alt="JP Sivasubramaniam — Calgary CX" />
-        <a href="https://www.linkedin.com/in/jpsivasubramaniam/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Connect on LinkedIn</a>
+        <a href="https://www.linkedin.com/in/jpsivasubramaniam/" target="_blank" rel="noopener noreferrer" class="btn btn-light">Connect on LinkedIn</a>
       </div>
     </div>
-  </div>
+  </section>
 
   <section class="section">
-    <div class="container--narrow">
+    <div class="measure">
 
       <div class="prose">
         <h2>Who's Behind This</h2>
@@ -48,15 +49,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
-  <div class="section section--paper">
-    <div class="container explore">
-      <h2>Explore the Content</h2>
-      <p>Articles and videos on enterprise CX, CCaaS, AI Agents, and contact center operations.</p>
-      <div class="explore-actions">
+  <section class="section section--surface explore">
+    <div class="container grid-12">
+      <div class="ex-head">
+        <h2>Explore the Content</h2>
+        <p>Articles and videos on enterprise CX, CCaaS, AI Agents, and contact center operations.</p>
+      </div>
+      <div class="ex-actions">
         <a href="/articles" class="btn btn-primary">Browse Articles</a>
         <a href="/videos" class="btn btn-outline">Watch Videos</a>
       </div>
     </div>
-  </div>
+  </section>
+
+  <Newsletter />
 
 </BaseLayout>

@@ -5,24 +5,24 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.3
 ---
 <BaseLayout title="CX & AI Exchange, North America" description="Join CX & AI Exchange, a WhatsApp group for people who lead, run and build customer experience across North America.">
 
-  <section class="community-hero">
-    <div class="container community-hero-inner">
-      <div>
-        <p class="hero-by">A Calgary CX community on WhatsApp</p>
-        <h1>CX &amp; AI Exchange, <em>North America</em></h1>
+  <section class="band community-hero">
+    <div class="container grid-12">
+      <div class="ch-copy">
+        <span class="eyebrow">A Calgary CX community on WhatsApp</span>
+        <h1>CX &amp; AI Exchange, <em class="accent-italic">North America</em></h1>
         <p class="lead">A WhatsApp group for people who lead, run and build customer experience across North America. Practical conversations about CX, AI agents, CCaaS and contact center operations, from people doing the work.</p>
       </div>
       <div class="join-card">
         <h2>Join the group</h2>
         <p>Tap below to open the invite in WhatsApp. It works on your phone or WhatsApp Desktop.</p>
-        <a href={WHATSAPP_INVITE} class="btn btn-primary btn-whatsapp" target="_blank" rel="noopener noreferrer"><Fragment set:html={waIcon} />Join on WhatsApp</a>
+        <a href={WHATSAPP_INVITE} class="btn btn-primary" target="_blank" rel="noopener noreferrer"><Fragment set:html={waIcon} />Join on WhatsApp</a>
         <p class="join-note">Your phone number may be visible to other group members.</p>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container community-grid">
+    <div class="container grid-12 ruled-cols">
       <div>
         <h2>Who it's for</h2>
         <ul>
@@ -53,11 +53,15 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.3
     </div>
   </section>
 
-  <section class="section section--paper">
-    <div class="container community-join">
-      <h2>Bring a question. Share what you have learned.</h2>
-      <p>The group is only as good as the conversations in it. If you work in CX across Canada or the US, you are welcome here.</p>
-      <a href={WHATSAPP_INVITE} class="btn btn-outline btn-whatsapp" target="_blank" rel="noopener noreferrer"><Fragment set:html={waIcon} />Join on WhatsApp</a>
+  <section class="section section--surface closing">
+    <div class="container grid-12">
+      <div class="cl-head">
+        <h2>Bring a question. Share what you have learned.</h2>
+        <p>The group is only as good as the conversations in it. If you work in CX across Canada or the US, you are welcome here.</p>
+      </div>
+      <div class="cl-action">
+        <a href={WHATSAPP_INVITE} class="btn btn-outline" target="_blank" rel="noopener noreferrer"><Fragment set:html={waIcon} />Join on WhatsApp</a>
+      </div>
     </div>
   </section>
 
