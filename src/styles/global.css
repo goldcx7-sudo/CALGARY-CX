@@ -177,7 +177,11 @@ p { text-wrap: pretty; }
 /* ── 6. Header ─────────────────────────────────────────── */
 .site-header { top: 0; background: var(--band); color: var(--on-band); border-bottom: 1px solid var(--on-band-rule); }
 .header-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
-.site-logo { display: flex; flex-direction: column; line-height: 1.05; color: var(--on-band); }
+.site-logo { display: flex; align-items: center; gap: var(--s-3); color: var(--on-band); }
+.logo-mark { width: 40px; height: 40px; flex-shrink: 0; }
+.logo-words { display: flex; flex-direction: column; line-height: 1.05; white-space: nowrap; }
+@media (max-width: 480px) { .site-header .logo-mark { width: 34px; height: 34px; } .site-header .site-logo { gap: var(--s-2); } .site-header .logo-text { font-size: 1.3rem; } .site-header .logo-byline { font-size: 0.68rem; } .header-inner { gap: var(--s-3); } }
+@media (max-width: 360px) { .site-header .logo-byline { display: none; } .site-header .logo-text { font-size: 1.15rem; } .site-header .logo-mark { width: 30px; height: 30px; } .header-inner { gap: var(--s-2); } .header-actions { gap: 6px; } .nav-cta { padding: 0 var(--s-3); font-size: 0.85rem; } .nav-toggle { width: 40px; height: 40px; } }
 .logo-text { font-family: var(--ff-display); font-weight: 650; font-size: 1.6rem; letter-spacing: -0.02em; font-variation-settings: 'opsz' 48; }
 .logo-byline { font-size: 0.75rem; color: var(--on-band-2); margin-top: 3px; }
 .header-actions { display: flex; align-items: center; gap: var(--s-2); }

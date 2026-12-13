@@ -1,4 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#c0392b"/>
-  <text x="16" y="22" font-family="Georgia,serif" font-size="16" font-weight="700" fill="white" text-anchor="middle">CX</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#3F5446"/>
+<path d="M8 30 Q32 6 56 30" fill="none" stroke="#A3B394" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M8 50 L20 34 L26 41 L35 27 L45 42 L50 37 L56 44 L56 50 Z" fill="#F4F2EC"/></svg>
