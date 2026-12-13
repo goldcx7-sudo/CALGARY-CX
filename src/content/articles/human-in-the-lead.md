@@ -1,6 +1,6 @@
 ---
 title: "Human-in-the-Loop Is Not Enough: The Future of CX Is Human-in-the-Lead"
-description: "Human-in-the-Loop describes what happens once AI is already running. Human-in-the-Lead describes who designs, governs, and owns the whole system. In the agentic era, that distinction matters."
+description: "Human-in-the-Loop describes what happens once AI agents are already running. Human-in-the-Lead describes who designs, governs, and owns the whole system. In the agentic era, that distinction matters, especially in the world of CX."
 pubDate: 2026-12-12
 category: "cx-strategy-ops"
 categoryLabel: "CX Strategy & Operations"
