@@ -111,3 +111,23 @@ export function youtubeThumbnail(id: string): string {
 export function youtubeEmbed(id: string): string {
   return `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1`;
 }
+
+// Ordered series (structure only; titles come from the articles themselves)
+export const SERIES: string[][] = [
+  ['voice-ai-control-plane', 'voice-ai-apocalypse', 'voice-ai-3-which-flavor', 'voice-ai-4-measurement', 'voice-ai-5-cx-observability'],
+];
+export function getSeriesNeighbours(slug: string) {
+  const series = SERIES.find(s => s.includes(slug));
+  if (!series) return null;
+  const all = getAllArticles();
+  const i = series.indexOf(slug);
+  const find = (s?: string) => (s ? all.find(a => a.slug === s) ?? null : null);
+  return { prev: find(series[i - 1]), next: find(series[i + 1]) };
+}
+export function getRelated(slug: string, count = 3) {
+  const all = getAllArticles();
+  const me = all.find(a => a.slug === slug);
+  const same = all.filter(a => a.slug !== slug && a.category === me?.category);
+  const others = all.filter(a => a.slug !== slug && a.category !== me?.category);
+  return [...same, ...others].slice(0, count);
+}
