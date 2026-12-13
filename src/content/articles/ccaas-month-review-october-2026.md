@@ -38,11 +38,3 @@ The analyst views are diverging because the market is. Gartner's lens rewards co
 Earnings season starts in early November. After NiCE at $362M and Genesys past $400M in AI ARR, watch whether the AI growth rates hold, and whether anyone uses their balance sheet to buy AI capability rather than build it.
 
 Also watch whether Salesforce's dated October CCaaS launch shows up in customer references before the end of the year.
-
-## Sources
-
-- [CX Foundation: Gartner Magic Quadrant for CCaaS 2026](https://cxfoundation.com/blog/gartner-magic-quadrant-ccaas-2026)
-- [NiCE: 2026 Gartner Magic Quadrant for CCaaS](https://www.nice.com/lps/gartnermq-ccaas)
-- [Metrigy: Zoom ranks first in UCaaS plus CCaaS MetriRank 2026](https://www.metrigy.com/press-release-zoom-captures-top-ranking-in-metrigys-2026-ranking-of-ucaas-ccaas-providers/)
-- [TCN acquires Abstrakt](https://www.cmswire.com/the-wire/tcn-acquires-abstrakt-to-expand-ai-agent-assist-and-automated-qa-capabilities/)
-- [Webex Contact Center: what's new for administrators](https://help.webex.com/en-us/article/nv7abhz/What%27s-new-for-administrators-in-Webex-Contact-Center)

@@ -37,16 +37,3 @@ Look at what was bought this month: AI that works on top of someone else's conta
 Genesys reports its third quarter in early December, and AWS re:Invent runs November 30 to December 4. Both will tell us whether the big platforms answer this wave of consolidation with acquisitions of their own, or with native capability.
 
 If you are mid-evaluation with Cresta, Ada or Level AI, get the platform-neutral commitments in writing before the deals close.
-
-## Sources
-
-- [Everest Group: Salesforce's contact center moves in 2026](https://www.everestgrp.com/blogs/salesforces-contact-center-moves-in-2026-and-what-they-add-up-to)
-- [CMSWire: Salesforce acquires Cresta](https://www.cmswire.com/contact-center/salesforce-adds-cresta-to-the-cart-in-its-2026-cx-shopping-spree-01/)
-- [Dialpad and Ada announcement](https://www.dialpad.com/press/dialpad-and-ada/)
-- [CX Foundation: Dialpad to merge with Ada](https://cxfoundation.com/news/dialpad-to-merge-with-ada)
-- [Osler: Ada in its combination with Dialpad](https://www.osler.com/en/about-us/representative-work/ada/)
-- [Five9 Q3 2026 results](https://www.sec.gov/Archives/edgar/data/0001288847/000128884726000143/a093026ex991earningsrelease.htm)
-- [Nasdaq: Five9 Q3 earnings call highlights](https://www.nasdaq.com/articles/five9-q3-earnings-call-highlights)
-- [Benzinga: Five9 shares fall after Q3](https://www.benzinga.com/node/62989446)
-- [NiCE Q3 2026 results](https://seekingalpha.com/pr/20712250)
-- [Nasdaq: NiCE Q3 earnings call highlights](https://nasdaq.com/articles/nice-q3-earnings-call-highlights)

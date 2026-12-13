@@ -37,11 +37,3 @@ Genesys and Salesforce are now making the same promise from opposite directions.
 October brings the Gartner Magic Quadrant for CCaaS. Watch whether Salesforce or Microsoft appear, and whether anyone breaks into the Leaders quadrant.
 
 Also watch the Salesforce October go-live date. A dated CCaaS launch from Salesforce changes every Genesys, NiCE and Five9 renewal conversation in Salesforce-heavy accounts.
-
-## Sources
-
-- [Genesys Q2 FY2027 results and Xperience 2026 announcements](https://www.genesys.com/company/newsroom/announcements/genesys-announces-strong-second-quarter-fiscal-year-2027-momentum-and-accelerates-agentic-orchestration-at-enterprise-scale)
-- [CMSWire: Genesys touts nearly $2.9B in cloud ARR](https://www.cmswire.com/contact-center/genesys-touts-nearly-2-9b-in-cloud-arr-unveils-new-agentic-orchestration-tools-at-xperience-2026/)
-- [CX Today: 8 Dreamforce announcements CX leaders need to act on](https://cxtoday.com/salesforces-agentic-cx-vision-8-dreamforce-announcements-cx-leaders-need-to-act-on)
-- [CX Today: Dreamforce 2026 roundup with Constellation Research](https://cxtoday.com/ai-automation-in-cx/dreamforce-2026-roundup-salesforce-has-an-easy-button-for-ai-but-cx-leaders-still-face-the-hard-decisions)
-- [CX Foundation: Dreamforce 2026 top announcements](https://cxfoundation.com/news/dreamforce-announcements-2026)

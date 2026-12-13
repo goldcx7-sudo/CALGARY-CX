@@ -37,13 +37,3 @@ This was the month AI moved from slides to the income statement. NiCE, Five9 and
 Genesys reports at Xperience in early September. With NiCE at $362M and Five9 above $150M in AI run rate, the question is whether Genesys AI ARR clears $400M.
 
 Also watch how fast other vendors copy the Five9 minimum-commit model. If you are negotiating a renewal right now, ask for it.
-
-## Sources
-
-- [NiCE Q2 2026 results](https://www.businesswire.com/news/home/20260805985182/en/)
-- [Nasdaq: NiCE Q2 earnings call highlights](https://www.nasdaq.com/articles/nice-q2-earnings-call-highlights)
-- [Five9 Q2 2026 results](https://secure.businesswire.com/news/home/20260806184084/en/Five9-Announces-Second-Quarter-2026-Financial-Results)
-- [Constellation Research: Five9 raises outlook after strong Q2](https://www.constellationr.com/insights/news/five9-raises-outlook-after-strong-q2)
-- [CX Foundation: IDC MarketScape for Worldwide Agentic CCaaS Platforms 2026](https://cxfoundation.com/blog/idc-marketscape-worldwide-agentic-ccaas-platforms)
-- [CX Today: Call and Contact Center Software news](https://cxtoday.com/topic/call-contact-center-software)
-- [Site Selection Group: Global contact center market activity, August 2026](https://info.siteselectiongroup.com/blog/global-contact-center-market-activity-august-2026)

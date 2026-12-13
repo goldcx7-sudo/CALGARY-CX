@@ -38,12 +38,3 @@ July was about the plumbing behind agentic AI. Genesys bought integration depth.
 Genesys Xperience is early September. Watch how fast Pinkfish shows up as native capability, and whether Genesys starts talking about outcomes completed rather than conversations contained.
 
 Watch Microsoft too. A Visionary-style entry into contact center would not surprise me. The desktop is a powerful place to start from.
-
-## Sources
-
-- [Genesys acquires Pinkfish](https://www.genesys.com/company/newsroom/announcements/genesys-acquires-pinkfish-to-accelerate-the-future-of-autonomous-customer-experiences)
-- [CX Today: Big CX News from RingCentral, NiCE, Microsoft, Uber and Meta](https://www.cxtoday.com/contact-center/big-cx-news-from-ringcentral-nice-microsoft-uber-meta/)
-- [CX Today: Big CX News from HubSpot, Microsoft, OpenAI and Anthropic](https://cxtoday.com/big-cx-news-from-hubspot-microsoft-openai-anthropic)
-- [CX Today: Big CX News from Gartner, Genesys, Sprinklr and IBM](https://www.cxtoday.com/contact-center/big-cx-news-from-gartner-genesys-sprinklr-ibm/)
-- [Genesys Q1 FY2027 results](https://www.genesys.com/company/newsroom/announcements/genesys-reports-strong-first-quarter-momentum-as-enterprises-scale-agentic-experience-orchestration)
-- [Fortune Business Insights: CCaaS market forecast](https://www.fortunebusinessinsights.com/contact-center-as-a-service-ccaas-market-104160)
