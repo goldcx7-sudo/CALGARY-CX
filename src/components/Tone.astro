@@ -1,7 +1,9 @@
 ---
+// Stock photos (hosted elsewhere) get the sage tone; JP's own images keep their colours.
 export interface Props { src?: string | null; alt?: string; class?: string; eager?: boolean; }
 const { src, alt = '', class: cls = '', eager = false } = Astro.props;
+const isStock = !!src && /^https?:\/\//.test(src);
 ---
-<div class:list={['tone', cls]}>
+<div class:list={['tone', { 'tone--own': !isStock }, cls]}>
   {src && <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
 </div>
