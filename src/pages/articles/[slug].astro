@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleList from '../../components/ArticleList.astro';
 import Tone from '../../components/Tone.astro';
+import ListenButton from '../../components/ListenButton.astro';
 import { getAllArticles, getArticleBySlug, getRelated, getSeriesNeighbours, formatDate } from '../../lib/content';
 import { marked } from 'marked';
 
@@ -42,6 +43,7 @@ const xShare = `https://twitter.com/intent/tweet?url=${encodeURIComponent(articl
           <span class="meta-row"><time datetime={article.pubDate.toISOString().slice(0, 10)}>{formatDate(article.pubDate)}</time><span>{article.readTime}</span></span>
         </div>
       </div>
+      <ListenButton />
     </div>
   </header>
 

@@ -1,0 +1,89 @@
+---
+// Reads the article aloud with the reader's own device voice (Web Speech API).
+---
+<div class="listen-slot"><div class="listen" id="listen" hidden>
+  <button type="button" class="listen-main" id="listenMain" aria-pressed="false">
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    <span id="listenLabel">Listen to this article</span>
+  </button>
+  <button type="button" class="listen-ctl" id="listenSpeed" aria-label="Playback speed" hidden>1x</button>
+  <button type="button" class="listen-ctl" id="listenStop" aria-label="Stop listening" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7z"/></svg>
+  </button>
+</div></div>
+
+<script>
+  const synth = window.speechSynthesis;
+  const box = document.getElementById('listen');
+  const prose = document.querySelector('.prose');
+  if (synth && box && prose && 'SpeechSynthesisUtterance' in window) {
+    box.hidden = false;
+    const main = document.getElementById('listenMain')!;
+    const label = document.getElementById('listenLabel')!;
+    const speedBtn = document.getElementById('listenSpeed')!;
+    const stopBtn = document.getElementById('listenStop')!;
+    const speeds = [1, 1.25, 1.5, 0.75];
+    let speedIdx = 0, idx = 0, state: 'idle' | 'playing' | 'paused' = 'idle';
+    let voice: SpeechSynthesisVoice | null = null;
+
+    const title = document.querySelector('.article-head h1')?.textContent?.trim() ?? '';
+    const blocks = Array.from(prose.querySelectorAll('p, h2, h3, li, blockquote'))
+      .filter(el => !el.closest('li p') && el.textContent!.trim().length > 0 && !(el.tagName === 'P' && el.closest('blockquote')));
+    const items: { el: Element | null; text: string }[] = [{ el: null, text: title }, ...blocks.map(el => ({ el, text: el.textContent!.replace(/\s+/g, ' ').trim() }))];
+
+    const pickVoice = () => {
+      const vs = synth.getVoices().filter(v => /^en(-|_)/i.test(v.lang));
+      const prefer = [/natural/i, /google.*(us|uk) english/i, /samantha|daniel|karen|moira|ava|serena|aria|jenny|guy/i, /en-CA/i, /en-US/i, /en-GB/i];
+      for (const re of prefer) { const v = vs.find(v => re.test(v.name) || re.test(v.lang)); if (v) return v; }
+      return vs[0] ?? null;
+    };
+    voice = pickVoice();
+    synth.addEventListener?.('voiceschanged', () => { voice = pickVoice(); });
+
+    const mark = (i: number) => {
+      document.querySelectorAll('.is-reading').forEach(e => e.classList.remove('is-reading'));
+      const el = items[i]?.el;
+      if (el) {
+        el.classList.add('is-reading');
+        const r = el.getBoundingClientRect();
+        if (r.top < 80 || r.bottom > window.innerHeight) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    };
+    const setUI = () => {
+      main.setAttribute('aria-pressed', String(state === 'playing'));
+      box.classList.toggle('is-playing', state === 'playing');
+      box.classList.toggle('is-active', state !== 'idle');
+      label.textContent = state === 'playing' ? 'Pause' : state === 'paused' ? 'Resume' : 'Listen to this article';
+      speedBtn.hidden = stopBtn.hidden = state === 'idle';
+    };
+    const speak = (i: number) => {
+      if (i >= items.length) { stop(); return; }
+      idx = i; mark(i);
+      const u = new SpeechSynthesisUtterance(items[i].text);
+      if (voice) u.voice = voice;
+      u.lang = voice?.lang ?? 'en-US';
+      u.rate = speeds[speedIdx];
+      u.onend = () => { if (state === 'playing') speak(idx + 1); };
+      synth.speak(u);
+    };
+    const stop = () => {
+      state = 'idle'; synth.cancel(); idx = 0;
+      document.querySelectorAll('.is-reading').forEach(e => e.classList.remove('is-reading'));
+      setUI();
+    };
+    main.addEventListener('click', () => {
+      if (state === 'idle') { state = 'playing'; synth.cancel(); speak(0); }
+      else if (state === 'playing') { state = 'paused'; synth.cancel(); }
+      else { state = 'playing'; speak(idx); }
+      setUI();
+    });
+    speedBtn.addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      speedBtn.textContent = speeds[speedIdx] + 'x';
+      if (state === 'playing') { synth.cancel(); speak(idx); }
+    });
+    stopBtn.addEventListener('click', stop);
+    window.addEventListener('pagehide', () => synth.cancel());
+  }
+</script>

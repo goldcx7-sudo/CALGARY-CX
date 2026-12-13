@@ -478,3 +478,20 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ── Listen (text-to-speech) ───────────────────────────── */
+.listen-slot { min-height: 44px; margin-top: var(--s-5); }
+.listen { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+.listen.is-active { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 150; padding: 6px; border-radius: 999px; background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 8px 28px rgba(31, 42, 39, 0.18); flex-wrap: nowrap; }
+.listen[hidden] { display: none; }
+.listen-main { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-5) 0 var(--s-4); border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--text); font-weight: 700; font-size: var(--t-sm); cursor: pointer; transition: border-color 0.2s, background-color 0.2s, color 0.2s; }
+.listen-main:hover { border-color: var(--text); }
+.listen-main svg { width: 18px; height: 18px; fill: currentColor; }
+.listen .i-pause, .listen.is-playing .i-play { display: none; }
+.listen.is-playing .i-pause { display: block; }
+.listen.is-playing .listen-main { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
+.listen-ctl { display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0 var(--s-3); border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--text); font-weight: 700; font-size: var(--t-sm); cursor: pointer; }
+.listen-ctl:hover { border-color: var(--text); }
+.listen-ctl[hidden] { display: none; }
+.listen-ctl svg { width: 14px; height: 14px; fill: currentColor; }
+.prose .is-reading { background: color-mix(in srgb, var(--sage) 28%, transparent); border-radius: var(--r-1); box-shadow: 0 0 0 6px color-mix(in srgb, var(--sage) 28%, transparent); transition: background-color 0.3s; }
