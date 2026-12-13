@@ -1,7 +1,7 @@
 ---
-import '@fontsource-variable/schibsted-grotesk';
-import '@fontsource-variable/source-serif-4';
-import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
+import '@fontsource-variable/manrope';
 import '../styles/global.css';
 export interface Props {
   title: string;
@@ -36,7 +36,7 @@ const navLinks = [
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#102A43" />
+  <meta name="theme-color" content="#3F5446" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
@@ -66,31 +66,26 @@ const navLinks = [
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="site-logo">
-        <div class="logo-mark">
-          <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
-            <path d="M9 1.5C5.96 1.5 3.5 3.96 3.5 7c0 2.1 1.17 3.93 2.9 4.88L5.5 14h7l-.9-2.12A5.49 5.49 0 0 0 14.5 7c0-3.04-2.46-5.5-5.5-5.5zm0 2a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm-2 11h4l.5 1.5H6.5L7 14.5z"/>
-          </svg>
-        </div>
-        <div class="logo-text-wrap">
           <span class="logo-text">Calgary CX</span>
           <span class="logo-byline">by JP Sivasubramaniam</span>
-        </div>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
-      <nav class="site-nav" id="siteNav" role="navigation" aria-label="Main navigation">
+        </a>
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
         {navLinks.map(link => (
-          <a href={link.href} class={currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'active' : ''} aria-current={currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'page' : undefined}>
+          <a href={link.href} aria-current={currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'page' : undefined}>
             {link.label}
           </a>
         ))}
-        <a href="/newsletter" class="nav-cta">Subscribe</a>
       </nav>
+      <div class="header-actions">
+        <a href="/newsletter" class="btn btn-light nav-cta">Subscribe</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
   <main id="main"><slot /></main>
@@ -99,16 +94,9 @@ const navLinks = [
       <div class="footer-top">
         <div class="footer-brand">
           <a href="/" class="site-logo">
-            <div class="logo-mark">
-              <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
-                <path d="M9 1.5C5.96 1.5 3.5 3.96 3.5 7c0 2.1 1.17 3.93 2.9 4.88L5.5 14h7l-.9-2.12A5.49 5.49 0 0 0 14.5 7c0-3.04-2.46-5.5-5.5-5.5zm0 2a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm-2 11h4l.5 1.5H6.5L7 14.5z"/>
-              </svg>
-            </div>
-            <div class="logo-text-wrap">
-              <span class="logo-text">Calgary CX</span>
-              <span class="logo-byline">by JP Sivasubramaniam</span>
-            </div>
-          </a>
+          <span class="logo-text">Calgary CX</span>
+          <span class="logo-byline">by JP Sivasubramaniam</span>
+        </a>
           <p>Independent CX insights by JP Sivasubramaniam: covering CCaaS, AI Agents, WFO, and contact center operations & strategy across the North American enterprise market.</p>
         </div>
         <div class="footer-col">
