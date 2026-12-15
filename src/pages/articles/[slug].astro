@@ -27,7 +27,7 @@ const articleUrl = `${siteUrl}/articles/${slug}`;
 const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`;
 const xShare = `https://twitter.com/intent/tweet?url=${encodeURIComponent(articleUrl)}&text=${encodeURIComponent(article.title)}`;
 ---
-<BaseLayout title={article.title} description={article.description} article={true}>
+<BaseLayout title={article.title} description={article.description} article={true} ogImage={heroImage ?? undefined}>
 
   <div class="progress" id="readProgress" aria-hidden="true"></div>
 

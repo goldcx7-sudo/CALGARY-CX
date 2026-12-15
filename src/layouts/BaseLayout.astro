@@ -31,6 +31,7 @@ const navLinks = [
   { href: '/community', label: 'Community' },
   { href: '/about', label: 'About' },
 ];
+const ogImageUrl = /^https?:\/\//.test(ogImage) ? ogImage : `${siteUrl}${ogImage}`;
 ---
 <!DOCTYPE html>
 <html lang="en-CA">
@@ -45,13 +46,15 @@ const navLinks = [
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={`${siteUrl}${ogImage}`} />
+  <meta property="og:image" content={ogImageUrl} />
+  {ogImage === '/og-default.png' && <meta property="og:image:width" content="1200" />}
+  {ogImage === '/og-default.png' && <meta property="og:image:height" content="627" />}
   <meta property="og:site_name" content={siteName} />
   <meta property="og:locale" content="en_CA" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={`${siteUrl}${ogImage}`} />
+  <meta name="twitter:image" content={ogImageUrl} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
